@@ -273,11 +273,10 @@ export const ProjectModal = ({
                       key={idx}
                       type="button"
                       onClick={() => setActiveImageIdx(idx)}
-                      className={`relative w-20 sm:w-24 aspect-[16/10] rounded-lg overflow-hidden border transition-all duration-200 shrink-0 ${
-                        idx === activeImageIdx
+                      className={`relative w-20 sm:w-24 aspect-[16/10] rounded-lg overflow-hidden border transition-all duration-200 shrink-0 ${idx === activeImageIdx
                           ? 'border-[#00FF88] shadow-[0_0_12px_rgba(0,255,136,0.35)] scale-105'
                           : 'border-white/10 opacity-60 hover:opacity-100 hover:border-white/30'
-                      }`}
+                        }`}
                       style={{ background: '#141414' }}
                     >
                       <img
@@ -389,10 +388,10 @@ export const ProjectModal = ({
               rel="noopener noreferrer"
               variant="primary"
               size="md"
-              className="w-full sm:w-auto font-semibold px-6 shadow-[0_0_20px_rgba(0,255,136,0.35)]"
+              className="w-full sm:w-auto font-semibold px-6 shadow-[0_0_20px_rgba(0,255,136,0.35)] inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap"
             >
-              <span>{modalT.visitButton}</span>
-              <ExternalLink className="w-4 h-4 ms-1.5" />
+              <span className="whitespace-nowrap">{modalT.visitButton}</span>
+              <ExternalLink className="w-4 h-4 shrink-0" />
             </Button>
           )}
 
@@ -400,10 +399,10 @@ export const ProjectModal = ({
             onClick={handleStartSimilar}
             variant="outline"
             size="md"
-            className="w-full sm:w-auto px-6"
+            className="w-full sm:w-auto px-6 inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap"
           >
-            <span>{modalT.startSimilarButton}</span>
-            <ArrowRight className="w-4 h-4 ms-1.5 rtl:rotate-180" />
+            <span className="whitespace-nowrap">{modalT.startSimilarButton}</span>
+            <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" />
           </Button>
         </div>
       </div>

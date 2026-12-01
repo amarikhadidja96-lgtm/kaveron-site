@@ -45,10 +45,10 @@ export const CtaBanner = ({ t, onNavigate }) => {
               onClick={handleStartProject}
               variant="primary"
               size="lg"
-              className="text-base sm:text-lg font-bold px-9 py-4 group shadow-[0_0_30px_rgba(0,255,136,0.45)] hover:shadow-[0_0_45px_rgba(0,255,136,0.7)]"
+              className="text-base sm:text-lg font-bold px-9 py-4 group shadow-[0_0_30px_rgba(0,255,136,0.45)] hover:shadow-[0_0_45px_rgba(0,255,136,0.7)] inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap"
             >
-              <span>{t.ctaBanner.buttonText}</span>
-              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5 rtl:rotate-180" />
+              <span className="whitespace-nowrap">{t.ctaBanner.buttonText}</span>
+              <ArrowRight className="w-5 h-5 shrink-0 transition-transform group-hover:translate-x-1.5 rtl:group-hover:-translate-x-1.5 rtl:rotate-180" />
             </Button>
           </div>
         </div>

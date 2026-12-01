@@ -174,9 +174,9 @@ export const Projects = ({ t, currentLang, onNavigate, isStandalonePage = false 
 
                 {/* Bottom Card Actions */}
                 <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-white group-hover:text-[#00FF88] transition-colors">
-                    <span>{sectionT.viewCaseStudy}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180" />
+                  <span className="inline-flex flex-row items-center gap-2 whitespace-nowrap text-xs sm:text-sm font-semibold text-white group-hover:text-[#00FF88] transition-colors">
+                    <span className="whitespace-nowrap">{sectionT.viewCaseStudy}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180" />
                   </span>
 
                   {project.project_url && (
@@ -233,10 +233,10 @@ export const Projects = ({ t, currentLang, onNavigate, isStandalonePage = false 
               }}
               variant="primary"
               size="lg"
-              className="w-full sm:w-auto font-bold px-8 shadow-[0_0_25px_rgba(0,255,136,0.4)] hover:shadow-[0_0_35px_rgba(0,255,136,0.65)] group"
+              className="w-full sm:w-auto font-bold px-8 shadow-[0_0_25px_rgba(0,255,136,0.4)] hover:shadow-[0_0_35px_rgba(0,255,136,0.65)] group inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap"
             >
-              <span>{sectionT.nextCardCta}</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180" />
+              <span className="whitespace-nowrap">{sectionT.nextCardCta}</span>
+              <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180" />
             </Button>
           </div>
         </div>

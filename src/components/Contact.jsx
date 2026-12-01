@@ -306,10 +306,10 @@ export const Contact = ({
                     onClick={handleReset}
                     variant="outline"
                     size="md"
-                    className="font-semibold"
+                    className="font-semibold inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap"
                   >
-                    <span>{contactT.success.anotherBtn}</span>
-                    <ArrowRight className="w-4 h-4 ms-2 rtl:rotate-180" />
+                    <span className="whitespace-nowrap">{contactT.success.anotherBtn}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" />
                   </Button>
                 </div>
               ) : (
@@ -523,17 +523,17 @@ export const Contact = ({
                       variant="primary"
                       size="lg"
                       disabled={isSubmitting}
-                      className="w-full justify-center font-bold text-base shadow-[0_0_25px_rgba(0,255,136,0.35)] hover:shadow-[0_0_35px_rgba(0,255,136,0.6)] py-4"
+                      className="w-full justify-center font-bold text-base shadow-[0_0_25px_rgba(0,255,136,0.35)] hover:shadow-[0_0_35px_rgba(0,255,136,0.6)] py-4 inline-flex flex-row items-center gap-2 whitespace-nowrap"
                     >
                       {isSubmitting ? (
-                        <div className="flex items-center gap-2">
-                          <span className="w-4 h-4 rounded-full border-2 border-black border-t-transparent animate-spin" />
-                          <span>{contactT.form.submittingBtn}</span>
+                        <div className="inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap">
+                          <span className="w-4 h-4 rounded-full border-2 border-black border-t-transparent animate-spin shrink-0" />
+                          <span className="whitespace-nowrap">{contactT.form.submittingBtn}</span>
                         </div>
                       ) : (
-                        <div className="flex items-center gap-2">
-                          <span>{contactT.form.submitBtn}</span>
-                          <Send className="w-4 h-4 rtl:rotate-180" />
+                        <div className="inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap">
+                          <span className="whitespace-nowrap">{contactT.form.submitBtn}</span>
+                          <Send className="w-4 h-4 shrink-0 rtl:rotate-180" />
                         </div>
                       )}
                     </Button>

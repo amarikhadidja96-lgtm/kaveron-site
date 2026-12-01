@@ -41,10 +41,10 @@ export const NotFound = ({ t, currentLang, onBackToHome, onNavigateToContact }) 
             }}
             variant="primary"
             size="lg"
-            className="w-full sm:w-auto font-semibold px-8 shadow-[0_0_20px_rgba(0,255,136,0.35)]"
+            className="w-full sm:w-auto font-semibold px-8 shadow-[0_0_20px_rgba(0,255,136,0.35)] inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap"
           >
-            {isRtl ? <ArrowRight className="w-4 h-4" /> : <Home className="w-4 h-4" />}
-            <span>{notFoundT.backHome}</span>
+            {isRtl ? <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" /> : <Home className="w-4 h-4 shrink-0" />}
+            <span className="whitespace-nowrap">{notFoundT.backHome}</span>
           </Button>
 
           <Button
@@ -55,10 +55,10 @@ export const NotFound = ({ t, currentLang, onBackToHome, onNavigateToContact }) 
             }}
             variant="outline"
             size="lg"
-            className="w-full sm:w-auto px-8"
+            className="w-full sm:w-auto px-8 inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap"
           >
-            <Mail className="w-4 h-4" />
-            <span>{notFoundT.contactUs}</span>
+            <Mail className="w-4 h-4 shrink-0" />
+            <span className="whitespace-nowrap">{notFoundT.contactUs}</span>
           </Button>
         </div>
       </div>

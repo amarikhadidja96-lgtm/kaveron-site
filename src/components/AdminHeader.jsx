@@ -26,11 +26,11 @@ export const AdminHeader = ({
         <button
           type="button"
           onClick={onBackToSite}
-          className="flex items-center gap-1.5 text-xs font-mono text-[#A1A1AA] hover:text-[#00FF88] transition-colors p-1.5 rounded-lg"
+          className="inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap text-xs font-mono text-[#A1A1AA] hover:text-[#00FF88] transition-colors p-1.5 rounded-lg"
           title={isRtl ? 'العودة للموقع' : 'Back to Website'}
         >
-          <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
-          <span className="hidden md:inline">{isRtl ? 'الموقع' : 'Website'}</span>
+          <ArrowLeft className="w-4 h-4 shrink-0 rtl:rotate-180" />
+          <span className="hidden md:inline whitespace-nowrap">{isRtl ? 'الموقع' : 'Website'}</span>
         </button>
 
         <div className="h-4 w-px bg-white/10 hidden sm:block" />
@@ -103,6 +103,19 @@ export const AdminHeader = ({
             }`}
           >
             {isRtl ? 'قاعدة المعرفة' : 'Knowledge'}
+          </button>
+
+          {/* Testimonials Tab */}
+          <button
+            type="button"
+            onClick={() => onNavigate?.('/admin/testimonials')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+              activeTab === 'testimonials'
+                ? 'bg-[#00FF88]/15 text-[#00FF88] border border-[#00FF88]/30 font-bold shadow-[0_0_12px_rgba(0,255,136,0.2)]'
+                : 'text-[#A1A1AA] hover:text-white hover:bg-white/5 border border-transparent'
+            }`}
+          >
+            {isRtl ? 'آراء العملاء' : 'Testimonials'}
           </button>
         </nav>
       </div>

@@ -59,10 +59,10 @@ export const AdminLogin = ({ t, currentLang, onToggleLang, onBackToSite, onNavig
         <button
           type="button"
           onClick={onBackToSite}
-          className="inline-flex items-center gap-2 text-xs font-mono text-[#A1A1AA] hover:text-[#00FF88] transition-colors p-2 rounded-lg"
+          className="inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap text-xs font-mono text-[#A1A1AA] hover:text-[#00FF88] transition-colors p-2 rounded-lg"
         >
-          <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
-          <span>{isRtl ? 'العودة للموقع' : 'Back to Website'}</span>
+          <ArrowLeft className="w-4 h-4 shrink-0 rtl:rotate-180" />
+          <span className="whitespace-nowrap">{isRtl ? 'العودة للموقع' : 'Back to Website'}</span>
         </button>
 
         <button

@@ -33,11 +33,11 @@ const BackToHome = ({ onNavigate, isRtl = false, label, breadcrumbs }) => {
       <a
         href="/"
         onClick={handleHome}
-        className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-transparent border border-[#00FF88]/40 text-xs font-mono text-[#00FF88] hover:bg-[#00FF88]/10 hover:border-[#00FF88] hover:shadow-[0_0_14px_rgba(0,255,136,0.35)] transition-all duration-200 self-start"
+        className="group inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap px-4 py-2 rounded-full bg-transparent border border-[#00FF88]/40 text-xs font-mono text-[#00FF88] hover:bg-[#00FF88]/10 hover:border-[#00FF88] hover:shadow-[0_0_14px_rgba(0,255,136,0.35)] transition-all duration-200 self-start"
         aria-label={label}
       >
-        <Arrow className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5" />
-        <span>{label}</span>
+        <Arrow className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:-translate-x-0.5 rtl:group-hover:translate-x-0.5" />
+        <span className="whitespace-nowrap">{label}</span>
       </a>
 
       {/* Breadcrumb — optional */}

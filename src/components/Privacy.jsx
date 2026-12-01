@@ -22,10 +22,10 @@ export const Privacy = ({ t, currentLang, onBackToHome }) => {
               e.preventDefault();
               onBackToHome?.();
             }}
-            className="inline-flex items-center gap-2 text-xs font-mono text-[#A1A1AA] hover:text-[#00FF88] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF88] rounded-lg p-1"
+            className="inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap text-xs font-mono text-[#A1A1AA] hover:text-[#00FF88] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF88] rounded-lg p-1"
           >
-            {isRtl ? <ArrowRight className="w-4 h-4" /> : <ArrowLeft className="w-4 h-4" />}
-            <span>{privacyT.backHome}</span>
+            {isRtl ? <ArrowRight className="w-4 h-4 shrink-0 rtl:rotate-180" /> : <ArrowLeft className="w-4 h-4 shrink-0" />}
+            <span className="whitespace-nowrap">{privacyT.backHome}</span>
           </button>
         </div>
 

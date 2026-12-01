@@ -1,10 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import SectionTitle from './common/SectionTitle';
-import { getTestimonialsByLang } from '../data/testimonials';
 
-export const Testimonials = ({ t, currentLang }) => {
-  const testimonials = getTestimonialsByLang(currentLang);
+export const Testimonials = ({ t, currentLang, testimonials = [] }) => {
+  if (!testimonials || testimonials.length === 0) {
+    return null;
+  }
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef(null);
@@ -23,7 +25,7 @@ export const Testimonials = ({ t, currentLang }) => {
 
   // Autoplay functionality
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || total <= 1) return;
 
     const timer = setInterval(() => {
       nextSlide();
@@ -48,19 +50,11 @@ export const Testimonials = ({ t, currentLang }) => {
 
     if (isSwipe) {
       if (distance > 0) {
-        // Swiped left
-        if (isRtl) {
-          prevSlide();
-        } else {
-          nextSlide();
-        }
+        if (isRtl) prevSlide();
+        else nextSlide();
       } else {
-        // Swiped right
-        if (isRtl) {
-          nextSlide();
-        } else {
-          prevSlide();
-        }
+        if (isRtl) nextSlide();
+        else prevSlide();
       }
     }
 
@@ -69,6 +63,7 @@ export const Testimonials = ({ t, currentLang }) => {
   };
 
   const activeTestimonial = testimonials[currentIndex] || testimonials[0];
+  const initialLetter = activeTestimonial.name ? activeTestimonial.name.trim().charAt(0).toUpperCase() : 'K';
 
   return (
     <section
@@ -82,9 +77,9 @@ export const Testimonials = ({ t, currentLang }) => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionTitle
-          badge={t.testimonialsSection.badge}
-          title={t.testimonialsSection.title}
-          subtitle={t.testimonialsSection.subtitle}
+          badge={t.testimonialsSection?.badge || (isRtl ? '// آراء العملاء' : '// CLIENT VOICES')}
+          title={t.testimonialsSection?.title || (isRtl ? 'ماذا يقول عملاؤنا' : 'What Clients Say')}
+          subtitle={t.testimonialsSection?.subtitle || (isRtl ? 'آراء موثقة من عملاء عملنا معهم في مشاريع حقيقية.' : 'Feedback from clients we have worked with.')}
           className="mb-16 text-center"
         />
 
@@ -104,7 +99,7 @@ export const Testimonials = ({ t, currentLang }) => {
               <div className="flex flex-col gap-6">
                 {/* Rating Stars & Quote Icon */}
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5" aria-label={t.testimonialsSection.ratingAria || '5 out of 5 stars'}>
+                  <div className="flex items-center gap-1.5" aria-label={t.testimonialsSection?.ratingAria || '5 out of 5 stars'}>
                     {[...Array(activeTestimonial.rating || 5)].map((_, i) => (
                       <Star
                         key={i}
@@ -115,108 +110,99 @@ export const Testimonials = ({ t, currentLang }) => {
                   <Quote className="w-8 h-8 text-[#00FF88]/20" />
                 </div>
 
-                {/* Quote Text */}
-                <blockquote className="text-lg sm:text-2xl text-white font-heading font-medium leading-relaxed italic">
+                {/* Quote Text in original language */}
+                <blockquote
+                  className="text-lg sm:text-2xl text-white font-heading font-medium leading-relaxed italic"
+                  dir={activeTestimonial.language === 'ar' ? 'rtl' : 'ltr'}
+                >
                   "{activeTestimonial.quote}"
                 </blockquote>
 
-                {/* Author Info & Avatar */}
+                {/* Author Info */}
                 <div className="flex items-center gap-4 pt-4 border-t border-white/[0.06]">
-                  {/* Circular Avatar Placeholder */}
-                  <div className="relative w-14 h-14 rounded-full p-[2px] bg-gradient-to-tr from-[#00FF88] to-transparent shrink-0">
-                    <img
-                      src={activeTestimonial.avatar}
-                      alt={activeTestimonial.name}
-                      width="56"
-                      height="56"
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full rounded-full object-cover bg-[#1A1A1A]"
-                      onError={(e) => {
-                        // Fallback avatar icon if image fails
-                        e.target.style.display = 'none';
-                        e.target.parentElement.classList.add('flex', 'items-center', 'justify-center', 'text-[#00FF88]', 'font-mono', 'font-bold');
-                        e.target.parentElement.innerText = activeTestimonial.name.charAt(0);
-                      }}
-                    />
+                  {/* Monogram Avatar Circle */}
+                  <div className="w-12 h-12 rounded-full p-[1.5px] bg-gradient-to-tr from-[#00FF88] to-white/10 shrink-0">
+                    <div className="w-full h-full rounded-full bg-[#161616] flex items-center justify-center text-[#00FF88] font-heading font-extrabold text-base">
+                      {initialLetter}
+                    </div>
                   </div>
 
                   <div className="flex flex-col">
                     <span className="text-base sm:text-lg font-heading font-bold text-white tracking-tight">
                       {activeTestimonial.name}
                     </span>
-                    <span className="text-xs sm:text-sm text-[#A1A1AA]">
-                      {activeTestimonial.role}
-                    </span>
+                    {(activeTestimonial.role_company || activeTestimonial.role) && (
+                      <span className="text-xs sm:text-sm text-[#A1A1AA]">
+                        {activeTestimonial.role_company || activeTestimonial.role}
+                      </span>
+                    )}
                   </div>
-
-                  {activeTestimonial.companyLogoText && (
-                    <div className="ms-auto hidden sm:block font-mono text-xs text-[#71717A] tracking-widest px-3 py-1 rounded bg-white/[0.03] border border-white/[0.05]">
-                      {activeTestimonial.companyLogoText}
-                    </div>
-                  )}
                 </div>
               </div>
             </div>
 
-            {/* Desktop Navigation Arrows */}
-            <div className="hidden md:flex items-center justify-between absolute inset-y-0 -left-6 -right-6 pointer-events-none">
+            {/* Desktop Navigation Arrows (only if more than 1) */}
+            {total > 1 && (
+              <div className="hidden md:flex items-center justify-between absolute inset-y-0 -left-6 -right-6 pointer-events-none">
+                <button
+                  type="button"
+                  onClick={isRtl ? nextSlide : prevSlide}
+                  className="pointer-events-auto w-11 h-11 rounded-full bg-[#111111]/90 border border-white/10 text-white hover:text-[#00FF88] hover:border-[#00FF88]/50 hover:shadow-[0_0_15px_rgba(0,255,136,0.3)] backdrop-blur-md flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF88]"
+                  aria-label={t.testimonialsSection?.prevLabel || 'Previous'}
+                >
+                  {isRtl ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={isRtl ? prevSlide : nextSlide}
+                  className="pointer-events-auto w-11 h-11 rounded-full bg-[#111111]/90 border border-white/10 text-white hover:text-[#00FF88] hover:border-[#00FF88]/50 hover:shadow-[0_0_15px_rgba(0,255,136,0.3)] backdrop-blur-md flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF88]"
+                  aria-label={t.testimonialsSection?.nextLabel || 'Next'}
+                >
+                  {isRtl ? <ChevronLeft className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Pagination Dots & Mobile Navigation Controls (only if more than 1) */}
+          {total > 1 && (
+            <div className="flex items-center justify-center gap-3 mt-8">
               <button
                 type="button"
                 onClick={isRtl ? nextSlide : prevSlide}
-                className="pointer-events-auto w-11 h-11 rounded-full bg-[#111111]/90 border border-white/10 text-white hover:text-[#00FF88] hover:border-[#00FF88]/50 hover:shadow-[0_0_15px_rgba(0,255,136,0.3)] backdrop-blur-md flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF88]"
-                aria-label={t.testimonialsSection.prevLabel}
+                className="md:hidden p-2 rounded-xl bg-[#111111] border border-white/10 text-[#A1A1AA] hover:text-white"
+                aria-label={t.testimonialsSection?.prevLabel || 'Previous'}
               >
-                {isRtl ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
+                {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
               </button>
+
+              <div className="flex items-center gap-2">
+                {testimonials.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setCurrentIndex(idx)}
+                    className={`h-2 transition-all duration-300 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF88] ${
+                      idx === currentIndex
+                        ? 'w-8 bg-[#00FF88] shadow-[0_0_12px_rgba(0,255,136,0.5)]'
+                        : 'w-2 bg-white/20 hover:bg-white/40'
+                    }`}
+                    aria-label={`${t.testimonialsSection?.goToSlideAria || 'Go to slide'} ${idx + 1}`}
+                  />
+                ))}
+              </div>
 
               <button
                 type="button"
                 onClick={isRtl ? prevSlide : nextSlide}
-                className="pointer-events-auto w-11 h-11 rounded-full bg-[#111111]/90 border border-white/10 text-white hover:text-[#00FF88] hover:border-[#00FF88]/50 hover:shadow-[0_0_15px_rgba(0,255,136,0.3)] backdrop-blur-md flex items-center justify-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF88]"
-                aria-label={t.testimonialsSection.nextLabel}
+                className="md:hidden p-2 rounded-xl bg-[#111111] border border-white/10 text-[#A1A1AA] hover:text-white"
+                aria-label={t.testimonialsSection?.nextLabel || 'Next'}
               >
-                {isRtl ? <ChevronLeft className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
+                {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
               </button>
             </div>
-          </div>
-
-          {/* Pagination Dots & Mobile Navigation Controls */}
-          <div className="flex items-center justify-center gap-3 mt-8">
-            <button
-              type="button"
-              onClick={isRtl ? nextSlide : prevSlide}
-              className="md:hidden p-2 rounded-xl bg-[#111111] border border-white/10 text-[#A1A1AA] hover:text-white"
-              aria-label={t.testimonialsSection.prevLabel}
-            >
-              {isRtl ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-            </button>
-
-            <div className="flex items-center gap-2">
-              {testimonials.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setCurrentIndex(idx)}
-                  className={`h-2 transition-all duration-300 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF88] ${
-                    idx === currentIndex
-                      ? 'w-8 bg-[#00FF88] shadow-[0_0_12px_rgba(0,255,136,0.5)]'
-                      : 'w-2 bg-white/20 hover:bg-white/40'
-                  }`}
-                  aria-label={`${t.testimonialsSection.goToSlideAria || 'Go to slide'} ${idx + 1}`}
-                />
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={isRtl ? prevSlide : nextSlide}
-              className="md:hidden p-2 rounded-xl bg-[#111111] border border-white/10 text-[#A1A1AA] hover:text-white"
-              aria-label={t.testimonialsSection.nextLabel}
-            >
-              {isRtl ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-            </button>
-          </div>
+          )}
         </div>
       </div>
     </section>
@@ -224,4 +210,3 @@ export const Testimonials = ({ t, currentLang }) => {
 };
 
 export default Testimonials;
-

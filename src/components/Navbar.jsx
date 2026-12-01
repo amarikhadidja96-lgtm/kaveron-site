@@ -31,7 +31,7 @@ export const Navbar = ({ t, currentLang, onToggleLang, currentRoute = '/', onNav
     if (currentRoute !== '/') return;
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-      const sections = ['home', 'services', 'projects', 'pricing', 'process'];
+      const sections = ['home', 'services', 'projects', 'pricing', 'process', 'testimonials'];
       const scrollPosition = window.scrollY + 120;
       for (const section of sections) {
         const el = document.getElementById(section);
@@ -195,19 +195,19 @@ export const Navbar = ({ t, currentLang, onToggleLang, currentRoute = '/', onNav
               <button
                 type="button"
                 onClick={onToggleLang}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-lg text-[#A1A1AA] hover:text-white bg-[#111111] border border-white/[0.08] hover:border-[#00FF88]/40 hover:shadow-[0_0_10px_rgba(0,255,136,0.2)] transition-all duration-200"
+                className="inline-flex flex-row items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium rounded-lg text-[#A1A1AA] hover:text-white bg-[#111111] border border-white/[0.08] hover:border-[#00FF88]/40 hover:shadow-[0_0_10px_rgba(0,255,136,0.2)] transition-all duration-200 whitespace-nowrap"
                 aria-label={`${t.nav.switchLanguagePrefix || 'Switch language to '}${t.nav.languageLabel}`}
                 title={`${t.nav.switchLanguagePrefix || 'Switch language to '}${t.nav.languageLabel}`}
               >
-                <Globe className="w-3.5 h-3.5 text-[#00FF88]" />
-                <span className="tracking-wider">{t.nav.languageSwitch}</span>
+                <Globe className="w-3.5 h-3.5 shrink-0 text-[#00FF88]" />
+                <span className="tracking-wider whitespace-nowrap">{t.nav.languageSwitch}</span>
               </button>
               <Button
                 href="/contact"
                 onClick={handleCtaClick}
                 variant="primary"
                 size="sm"
-                className="font-semibold text-xs lg:text-sm shadow-[0_0_15px_rgba(0,255,136,0.35)]"
+                className="font-semibold text-xs lg:text-sm shadow-[0_0_15px_rgba(0,255,136,0.35)] whitespace-nowrap inline-flex flex-row items-center justify-center"
               >
                 {t.nav.cta}
               </Button>
@@ -218,11 +218,11 @@ export const Navbar = ({ t, currentLang, onToggleLang, currentRoute = '/', onNav
               <button
                 type="button"
                 onClick={onToggleLang}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-mono font-medium rounded-lg text-[#A1A1AA] hover:text-white bg-[#111111] border border-white/[0.08]"
+                className="inline-flex flex-row items-center justify-center gap-1 px-2.5 py-1.5 text-xs font-mono font-medium rounded-lg text-[#A1A1AA] hover:text-white bg-[#111111] border border-white/[0.08] whitespace-nowrap"
                 aria-label={`${t.nav.switchLanguagePrefix || 'Switch language to '}${t.nav.languageLabel}`}
               >
-                <Globe className="w-3.5 h-3.5 text-[#00FF88]" />
-                <span>{t.nav.languageSwitch}</span>
+                <Globe className="w-3.5 h-3.5 shrink-0 text-[#00FF88]" />
+                <span className="whitespace-nowrap">{t.nav.languageSwitch}</span>
               </button>
 
               <button

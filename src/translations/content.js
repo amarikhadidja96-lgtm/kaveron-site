@@ -425,6 +425,10 @@ export const translations = {
           heading: '7. Business Contact',
           content: 'Kaveron Digital Agency. For any legal or data privacy inquiries, please contact our team via our contact page.',
         },
+        {
+          heading: '8. Client Testimonials & Reviews',
+          content: 'Testimonials displayed on our website are submitted voluntarily by clients through private invite links. All submissions are reviewed prior to publication, and only the name, role or company, and feedback the client explicitly agreed to publish are shown. Clients can request the removal or deletion of their testimonial at any time by contacting us through our contact page.',
+        },
       ],
       backHome: '← Back to Homepage',
     },
@@ -881,6 +885,10 @@ export const translations = {
         {
           heading: '7. معلومات التواصل التجاري',
           content: 'وكالة كافيرون الرقمية. لأي استفسارات قانونية أو متعلقة بخصوصية البيانات، يرجى مراسلتنا عبر صفحة التواصل.',
+        },
+        {
+          heading: '8. آراء وتقييمات العملاء',
+          content: 'تُقدَّم آراء العملاء المعروضة على موقعنا بشكل طوعي عبر روابط دعوة خاصة، وتخضع للمراجعة قبل النشر. لا يتم عرض سوى الاسم والمنصب ورأي العميل الذي وافق صراحةً على نشره، ويحق للعميل في أي وقت طلب حذف رأيه عبر مراسلتنا من خلال صفحة التواصل.',
         },
       ],
       backHome: 'العودة إلى الرئيسية',

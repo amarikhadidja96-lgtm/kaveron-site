@@ -13,10 +13,17 @@ import {
   ChevronDown,
   Save,
   AlertTriangle,
+  EyeOff,
 } from 'lucide-react';
 import Button from './common/Button';
 import AdminHeader from './AdminHeader';
 import { supabase } from '../lib/supabase';
+
+// ─── Markdown link helper ───────────────────────────────────────────────────────
+export const cleanMarkdownLinks = (text) => {
+  if (!text) return '—';
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+};
 
 // ─── UUID validation helper ────────────────────────────────────────────────────
 const isValidUUID = (str) =>
@@ -157,6 +164,7 @@ export const AdminKnowledge = ({ t, currentLang, onToggleLang, onBackToSite, onN
   const [activeTab, setActiveTab] = useState('kb'); // 'kb' | 'unanswered'
   const [kb, setKb] = useState([]);
   const [unanswered, setUnanswered] = useState([]);
+  const [showDismissed, setShowDismissed] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [modal, setModal] = useState(null); // null | { entry: {...} }
   const [confirmDelete, setConfirmDelete] = useState(null); // id
@@ -213,6 +221,11 @@ export const AdminKnowledge = ({ t, currentLang, onToggleLang, onBackToSite, onN
   const newUnansweredCount = useMemo(
     () => unanswered.filter((q) => q.status === 'new').length,
     [unanswered]
+  );
+
+  const displayedUnanswered = useMemo(
+    () => unanswered.filter((q) => showDismissed || q.status !== 'dismissed'),
+    [unanswered, showDismissed]
   );
 
   // Handlers
@@ -295,6 +308,20 @@ export const AdminKnowledge = ({ t, currentLang, onToggleLang, onBackToSite, onN
   const handleDeleteUnanswered = async (id) => {
     await supabase.from('unanswered_questions').delete().eq('id', id);
     await refreshUnanswered();
+  };
+
+  const handleDismissUnanswered = async (id) => {
+    setUnanswered((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, status: 'dismissed' } : item))
+    );
+    const { error } = await supabase
+      .from('unanswered_questions')
+      .update({ status: 'dismissed' })
+      .eq('id', id);
+    if (error) {
+      console.error('Failed to dismiss question:', error);
+      await refreshUnanswered();
+    }
   };
 
   const handleToggleActive = async (entry) => {
@@ -407,20 +434,21 @@ export const AdminKnowledge = ({ t, currentLang, onToggleLang, onBackToSite, onN
                     <th className="text-left px-4 py-3 text-xs font-mono text-[#A1A1AA] font-normal w-36">Topic</th>
                     <th className="text-left px-4 py-3 text-xs font-mono text-[#A1A1AA] font-normal">Question (EN)</th>
                     <th className="text-left px-4 py-3 text-xs font-mono text-[#A1A1AA] font-normal hidden md:table-cell">Answer (EN)</th>
+                    <th className="text-left px-4 py-3 text-xs font-mono text-[#A1A1AA] font-normal hidden lg:table-cell">Answer (AR)</th>
                     <th className="text-left px-4 py-3 text-xs font-mono text-[#A1A1AA] font-normal w-28">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {loadingKb && (
                     <tr>
-                      <td colSpan={4} className="px-4 py-10 text-center">
+                      <td colSpan={5} className="px-4 py-10 text-center">
                         <div className="w-6 h-6 border-2 border-[#00FF88]/30 border-t-[#00FF88] rounded-full animate-spin mx-auto" />
                       </td>
                     </tr>
                   )}
                   {!loadingKb && filteredKb.length === 0 && (
                     <tr>
-                      <td colSpan={4} className="px-4 py-10 text-center text-[#A1A1AA]/50 text-sm">
+                      <td colSpan={5} className="px-4 py-10 text-center text-[#A1A1AA]/50 text-sm">
                         {searchQuery ? 'No entries match your search.' : 'No knowledge base entries yet. Add your first one.'}
                       </td>
                     </tr>
@@ -453,7 +481,10 @@ export const AdminKnowledge = ({ t, currentLang, onToggleLang, onBackToSite, onN
                         )}
                       </td>
                       <td className="px-4 py-3 align-top hidden md:table-cell text-[#A1A1AA] max-w-xs">
-                        <div className="line-clamp-2 text-xs">{entry.answer_en || '—'}</div>
+                        <div className="line-clamp-2 text-xs">{cleanMarkdownLinks(entry.answer_en)}</div>
+                      </td>
+                      <td className="px-4 py-3 align-top hidden lg:table-cell text-[#A1A1AA] max-w-xs font-arabic" dir="rtl">
+                        <div className="line-clamp-2 text-xs">{cleanMarkdownLinks(entry.answer_ar)}</div>
                       </td>
                       <td className="px-4 py-3 align-top">
                         <div className="flex items-center gap-2">
@@ -487,22 +518,39 @@ export const AdminKnowledge = ({ t, currentLang, onToggleLang, onBackToSite, onN
 
         {/* ── Unanswered Questions Tab ── */}
         {activeTab === 'unanswered' && (
-          <div className="space-y-3">
-            <p className="text-sm text-[#A1A1AA]">
-              Questions the chatbot could not answer from the knowledge base. Review them and add answers to improve the bot.
-            </p>
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <p className="text-sm text-[#A1A1AA]">
+                {isRtl
+                  ? 'الأسئلة التي لم يتمكن المساعد من الإجابة عليها. يمكنك مراجعتها وإضافتها لقاعدة المعرفة أو تجاهلها.'
+                  : 'Questions the chatbot could not answer from the knowledge base. Review them and add answers to improve the bot.'}
+              </p>
+              <label className="flex items-center gap-2 text-xs font-mono text-[#A1A1AA] cursor-pointer select-none shrink-0 hover:text-white transition-colors">
+                <input
+                  type="checkbox"
+                  checked={showDismissed}
+                  onChange={(e) => setShowDismissed(e.target.checked)}
+                  className="rounded bg-[#111111] border-white/20 text-[#00FF88] focus:ring-[#00FF88]/40 cursor-pointer"
+                />
+                <span>{isRtl ? 'إظهار الأسئلة المتجاهلة' : 'Show dismissed'}</span>
+              </label>
+            </div>
 
-            {unanswered.length === 0 && (
+            {displayedUnanswered.length === 0 && (
               <div className="bg-[#111111] border border-white/10 rounded-2xl px-6 py-12 text-center text-[#A1A1AA]/50 text-sm">
-                No unanswered questions yet.
+                {showDismissed
+                  ? (isRtl ? 'لا توجد أسئلة غير مجاب عليها.' : 'No unanswered questions found.')
+                  : (isRtl ? 'لا توجد أسئلة جديدة. (فعّل إظهار المتجاهلة لرؤية الأسئلة السابقة)' : 'No new unanswered questions. (Enable "Show dismissed" to view past ones)')}
               </div>
             )}
 
-            {unanswered.map((item) => (
+            {displayedUnanswered.map((item) => (
               <div
                 key={item.id}
-                className={`bg-[#111111] border rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 ${
-                  item.status === 'added_to_kb' ? 'border-white/5 opacity-60' : 'border-white/10'
+                className={`bg-[#111111] border rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 transition-opacity ${
+                  item.status === 'added_to_kb' || item.status === 'dismissed'
+                    ? 'border-white/5 opacity-60'
+                    : 'border-white/10'
                 }`}
               >
                 <div className="flex-1 min-w-0">
@@ -526,11 +574,15 @@ export const AdminKnowledge = ({ t, currentLang, onToggleLang, onBackToSite, onN
                     </span>
                     {item.status === 'added_to_kb' ? (
                       <span className="inline-flex items-center gap-1 text-xs text-[#00FF88] font-mono">
-                        <CheckCircle className="w-3 h-3" /> Added to KB
+                        <CheckCircle className="w-3 h-3" /> {isRtl ? 'أُضيف للقاعدة' : 'Added to KB'}
+                      </span>
+                    ) : item.status === 'dismissed' ? (
+                      <span className="inline-flex items-center gap-1 text-xs text-[#71717A] font-mono">
+                        <X className="w-3 h-3" /> {isRtl ? 'تم التجاهل' : 'Dismissed'}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-xs text-yellow-400 font-mono">
-                        <AlertTriangle className="w-3 h-3" /> New
+                        <AlertTriangle className="w-3 h-3" /> {isRtl ? 'جديد' : 'New'}
                       </span>
                     )}
                   </div>
@@ -544,7 +596,18 @@ export const AdminKnowledge = ({ t, currentLang, onToggleLang, onBackToSite, onN
                       className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-[#00FF88]/10 text-[#00FF88] border border-[#00FF88]/30 hover:bg-[#00FF88]/20 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      Add to KB
+                      {isRtl ? 'إضافة للقاعدة' : 'Add to KB'}
+                    </button>
+                  )}
+                  {item.status !== 'dismissed' && (
+                    <button
+                      type="button"
+                      onClick={() => handleDismissUnanswered(item.id)}
+                      className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white/5 text-[#A1A1AA] border border-white/10 hover:text-white hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap"
+                      title={isRtl ? 'تجاهل هذا السؤال' : 'Dismiss question'}
+                    >
+                      <EyeOff className="w-3.5 h-3.5" />
+                      {isRtl ? 'تجاهل' : 'Dismiss'}
                     </button>
                   )}
                   <button

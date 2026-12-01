@@ -116,7 +116,7 @@ export const Hero = ({ t, onNavigate }) => {
 
         {/* Headline */}
         <motion.h1
-          className="text-fluid-hero font-heading font-extrabold text-white max-w-5xl mb-6"
+          className="text-fluid-hero font-heading font-extrabold text-white w-full max-w-5xl mx-auto px-4 sm:px-6 mb-6 text-center break-words [overflow-wrap:anywhere] sm:[overflow-wrap:normal]"
           variants={itemVariants}
         >
           <span>{t.hero.headlineStart}</span>
@@ -139,23 +139,24 @@ export const Hero = ({ t, onNavigate }) => {
 
         {/* Buttons */}
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-16 sm:mb-20"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-[360px] sm:max-w-none mx-auto mb-16 sm:mb-20"
           variants={itemVariants}
         >
           <motion.div
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+            className="w-full sm:w-auto flex justify-center"
           >
             <Button
               href="/contact"
               onClick={handleStartProject}
               variant="primary"
               size="lg"
-              className="w-full sm:w-auto font-semibold px-8 py-3.5 group"
+              className="w-full sm:w-auto h-12 px-7 sm:px-8 font-semibold group inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap"
             >
-              <span>{t.hero.primaryCta}</span>
-              <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isRtl ? 'rotate-180 group-hover:-translate-x-1' : ''}`} />
+              <span className="whitespace-nowrap">{t.hero.primaryCta}</span>
+              <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
             </Button>
           </motion.div>
 
@@ -163,15 +164,16 @@ export const Hero = ({ t, onNavigate }) => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+            className="w-full sm:w-auto flex justify-center"
           >
             <Button
               href="/projects"
               onClick={(e) => { e.preventDefault(); onNavigate('/projects'); }}
               variant="outline"
               size="lg"
-              className="w-full sm:w-auto px-8 py-3.5"
+              className="w-full sm:w-auto h-12 px-7 sm:px-8 font-semibold inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap"
             >
-              {t.hero.secondaryCta}
+              <span className="whitespace-nowrap">{t.hero.secondaryCta}</span>
             </Button>
           </motion.div>
         </motion.div>

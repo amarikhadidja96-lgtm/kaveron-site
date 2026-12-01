@@ -127,12 +127,12 @@ export const Pricing = ({ t, currentLang, onNavigate }) => {
                     onClick={() => handleAction(plan.id)}
                     variant={isPopular ? 'primary' : 'outline'}
                     size="lg"
-                    className={`w-full justify-center font-bold group ${
+                    className={`w-full justify-center font-bold group inline-flex flex-row items-center gap-2 whitespace-nowrap ${
                       isPopular ? 'shadow-[0_0_20px_rgba(0,255,136,0.35)] hover:shadow-[0_0_30px_rgba(0,255,136,0.55)]' : ''
                     }`}
                   >
-                    <span>{btnLabel}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180" />
+                    <span className="whitespace-nowrap">{btnLabel}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180" />
                   </Button>
                 </div>
               </div>

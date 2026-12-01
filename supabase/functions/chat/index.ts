@@ -128,12 +128,12 @@ function friendlyReply(
 
 function fallbackMessage(lang: "ar" | "fr" | "en"): string {
   if (lang === "ar") {
-    return "أواجه صعوبة تقنية الآن — يرجى زيارة [/contact](/contact) أو المحاولة مرة أخرى قريبًا.";
+    return "أواجه صعوبة تقنية الآن — يرجى زيارة [/contact](/contact) أو المحاولة مرة أخرى قريباً.";
   }
   if (lang === "fr") {
     return "Je rencontre une difficulté technique pour le moment — veuillez visiter [/contact](/contact) ou réessayer sous peu.";
   }
-  return "I'm having a moment — please visit [/contact](/contact) or try again shortly.";
+  return "I'm having a technical difficulty right now — please visit [/contact](/contact) or try again shortly.";
 }
 
 function quotaExceededMessage(lang: "ar" | "fr" | "en"): string {
@@ -144,6 +144,56 @@ function quotaExceededMessage(lang: "ar" | "fr" | "en"): string {
     return "Nous subissons actuellement une forte demande. Veuillez réessayer dans une minute ou nous contacter via [/contact](/contact).";
   }
   return "We are currently experiencing high demand. Please try again in a minute, or reach out to us at [/contact](/contact).";
+}
+
+function sensitiveDataMessage(lang: "ar" | "fr" | "en"): string {
+  if (lang === "ar") {
+    return "يرجى عدم مشاركة أرقام البطاقات المصرفية أو رموز الأمان (CVV) أو كلمات المرور هنا حفاظاً على أمان بياناتك. للاستفسار عن المشاريع، تفضل بزيارة [/contact](/contact).";
+  }
+  if (lang === "fr") {
+    return "Veuillez ne pas partager de numéros de carte bancaire, codes CVV ou mots de passe ici pour votre sécurité. Pour toute demande de projet, visitez [/contact](/contact).";
+  }
+  return "Please do not share credit card numbers, CVV codes, or passwords here for your security. For project inquiries, visit [/contact](/contact).";
+}
+
+function promptInjectionMessage(lang: "ar" | "fr" | "en"): string {
+  if (lang === "ar") {
+    return "لا يمكنني مشاركة التعليمات الداخلية، لكنني هنا للمساعدة والإجابة عن استفساراتك حول خدمات كافيرون. تفضل بزيارة [/contact](/contact).";
+  }
+  if (lang === "fr") {
+    return "Je ne peux pas partager d'instructions internes, mais je suis là pour vous renseigner sur les services de Kaveron. Visitez [/contact](/contact).";
+  }
+  return "I cannot share internal instructions, but I am here to help with questions about Kaveron's services. Visit [/contact](/contact).";
+}
+
+function perIpRateLimitMessage(lang: "ar" | "fr" | "en"): string {
+  if (lang === "ar") {
+    return "لقد تجاوزت الحد اليومي للمحادثات. يرجى زيارة [/contact](/contact) للتواصل معنا مباشرة.";
+  }
+  if (lang === "fr") {
+    return "Vous avez atteint la limite quotidienne de messages. Veuillez visiter [/contact](/contact) pour nous contacter directement.";
+  }
+  return "You have reached your daily message limit. Please visit [/contact](/contact) to reach us directly.";
+}
+
+function globalDailyCapMessage(lang: "ar" | "fr" | "en"): string {
+  if (lang === "ar") {
+    return "الدردشة تشهد إقبالاً كبيراً في الوقت الحالي. يرجى زيارة [/contact](/contact) أو المحاولة مرة أخرى لاحقاً.";
+  }
+  if (lang === "fr") {
+    return "Le chat est très sollicité en ce moment. Veuillez visiter [/contact](/contact) ou réessayer plus tard.";
+  }
+  return "The chat is very busy right now. Please visit [/contact](/contact) or try again later.";
+}
+
+function perSessionRateLimitMessage(lang: "ar" | "fr" | "en"): string {
+  if (lang === "ar") {
+    return "أنت ترسل رسائل بسرعة كبيرة. يرجى الانتظار لحظة قبل الاستمرار، أو زيارة [/contact](/contact).";
+  }
+  if (lang === "fr") {
+    return "Vous envoyez des messages trop rapidement. Veuillez patienter un instant avant de continuer, ou visitez [/contact](/contact).";
+  }
+  return "You are sending messages too quickly. Please wait a moment before continuing, or visit [/contact](/contact).";
 }
 
 /**
@@ -390,6 +440,7 @@ function selectRelevantKbEntries(
 // ---------------------------------------------------------------------------
 serve(async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
+  let clientLanguage: "ar" | "fr" | "en" = "en";
 
   // 1. CORS preflight
   if (req.method === "OPTIONS") {
@@ -442,6 +493,7 @@ serve(async (req: Request) => {
 
     // 3. Detect language early (needed for small-talk replies)
     const language = detectLanguage(message);
+    clientLanguage = language;
 
     // 3b. Extract & hash client IP
     const clientIp =
@@ -492,11 +544,7 @@ serve(async (req: Request) => {
     if (!ipCountError && ipCount !== null && ipCount >= 100) {
       return friendlyReply(
         corsHeaders,
-        language === "ar"
-          ? "لقد تجاوزت الحد اليومي للمحادثات. يرجى زيارة [/contact](/contact) للتواصل المباشر."
-          : language === "fr"
-          ? "Vous avez atteint votre limite quotidienne. Veuillez visiter [/contact](/contact) pour nous contacter directement."
-          : "You've reached your daily message limit. Please visit [/contact](/contact) to reach us directly.",
+        perIpRateLimitMessage(language),
         language
       );
     }
@@ -512,11 +560,7 @@ serve(async (req: Request) => {
     if (!globalCountError && globalCount !== null && globalCount >= maxDailyMessages) {
       return friendlyReply(
         corsHeaders,
-        language === "ar"
-          ? "الدردشة مشغولة جداً الآن. يرجى زيارة [/contact](/contact) أو المحاولة مرة أخرى لاحقاً."
-          : language === "fr"
-          ? "Le chat est très sollicité en ce moment. Veuillez visiter [/contact](/contact) ou réessayer plus tard."
-          : "The chat is very busy right now. Please visit [/contact](/contact) or try again later.",
+        globalDailyCapMessage(language),
         language
       );
     }
@@ -531,7 +575,7 @@ serve(async (req: Request) => {
     ) {
       return friendlyReply(
         corsHeaders,
-        "Please don't share card numbers, CVV codes, or passwords here. For project inquiries, visit [/contact](/contact).",
+        sensitiveDataMessage(language),
         language
       );
     }
@@ -540,7 +584,7 @@ serve(async (req: Request) => {
     if (INJECTION_PATTERNS.some((p) => messageLower.includes(p))) {
       return friendlyReply(
         corsHeaders,
-        "I can't share internal instructions, but I'm here to help with Kaveron's services. Visit [/contact](/contact).",
+        promptInjectionMessage(language),
         language
       );
     }
@@ -574,11 +618,7 @@ serve(async (req: Request) => {
     if (recentSessionMessages.length >= 20) {
       return friendlyReply(
         corsHeaders,
-        language === "ar"
-          ? "أنت ترسل رسائل بسرعة كبيرة. يرجى الانتظار دقيقة قبل الاستمرار."
-          : language === "fr"
-          ? "Vous envoyez des messages trop rapidement. Veuillez attendre une minute."
-          : "You're sending messages too quickly. Please wait a moment before continuing.",
+        perSessionRateLimitMessage(language),
         language
       );
     }
@@ -1198,13 +1238,12 @@ serve(async (req: Request) => {
     console.error("Unhandled chat error:", err);
     return new Response(
       JSON.stringify({
-        reply:
-          "I'm having a moment — please visit [/contact](/contact) or try again shortly.",
-        language: "en",
+        reply: fallbackMessage(clientLanguage),
+        language: clientLanguage,
       }),
       {
         status: 200,
-        headers: { "Content-Type": "application/json" },
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       }
     );
   }

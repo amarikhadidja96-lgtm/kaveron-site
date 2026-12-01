@@ -91,10 +91,10 @@ export const Services = ({ t, onNavigate }) => {
                         onNavigate('/contact');
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-white group-hover:text-[#00FF88] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF88] rounded p-1"
+                    className="inline-flex flex-row items-center justify-center gap-2 whitespace-nowrap text-xs font-semibold text-white group-hover:text-[#00FF88] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00FF88] rounded p-1"
                   >
-                    <span>{t.services.learnMore}</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180" />
+                    <span className="whitespace-nowrap">{t.services.learnMore}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 rtl:rotate-180" />
                   </a>
                 </div>
                 </Card>
